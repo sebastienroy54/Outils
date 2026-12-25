@@ -1,1 +1,29 @@
-Select-String -Path "C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\triage\pooltag.txt" -Pattern "Sg01","Sg03" -CaseSensitive
+Get-CimInstance Win32_SystemDriver |
+Where-Object State -eq 'Running' |
+ForEach-Object {
+    $p = $_.PathName.Trim('"')
+    $p = $p -replace '^\\SystemRoot', $env:SystemRoot
+    $p = $p -replace '^\\\?\?\\', ''
+
+    if ($p -match '^System32\\') {
+        $p = Join-Path $env:SystemRoot $p
+    }
+
+    if (Test-Path -LiteralPath $p -PathType Leaf) {
+        try {
+            $s = [System.Text.Encoding]::GetEncoding(28591).GetString(
+                [System.IO.File]::ReadAllBytes($p)
+            )
+
+            if ($s.Contains('Sg01') -or $s.Contains('10gS') -or
+                $s.Contains('Sg03') -or $s.Contains('30gS')) {
+                [PSCustomObject]@{
+                    Pilote = $_.Name
+                    Fichier = $p
+                    Sg01 = $s.Contains('Sg01') -or $s.Contains('10gS')
+                    Sg03 = $s.Contains('Sg03') -or $s.Contains('30gS')
+                }
+            }
+        } catch {}
+    }
+} | Format-Table -AutoSize
