@@ -1,3 +1,2 @@
-Pilote                  Fichier                                  Sg01 Sg03
-------                  -------                                  ---- ----
-Sophos Endpoint Defense C:\WINDOWS\system32\DRIVERS\SophosED.sys True True
+(Get-Item "C:\Windows\System32\drivers\SophosED.sys").VersionInfo |
+Select-Object FileVersion, ProductVersion, ProductName, CompanyName
