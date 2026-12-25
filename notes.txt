@@ -1,4 +1,31 @@
-Get-CimInstance Win32_ComputerSystem | Select-Object Manufacturer, Model, TotalPhysicalMemory
-Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors
-Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus, OperationalStatus, Size
-Get-CimInstance Win32_VideoController | Select-Object Name, DriverVersion
+S C:\Users\cgrondin> Get-CimInstance Win32_ComputerSystem | Select-Object Manufacturer, Model, TotalPhysicalMemory
+
+Manufacturer Model                                             TotalPhysicalMemory
+------------ -----                                             -------------------
+HP           HP ZBook Studio 16 inch G10 Mobile Workstation PC         33974136832
+
+
+PS C:\Users\cgrondin> Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors
+
+Name                                 NumberOfCores NumberOfLogicalProcessors
+----                                 ------------- -------------------------
+13th Gen Intel(R) Core(TM) i9-13900H            14                        20
+
+
+PS C:\Users\cgrondin> Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus, OperationalStatus, Size
+
+
+FriendlyName      : SAMSUNG MZVL21T0HCLR-00BH1
+MediaType         : SSD
+HealthStatus      : Healthy
+OperationalStatus : OK
+Size              : 1024209543168
+
+
+
+PS C:\Users\cgrondin> Get-CimInstance Win32_VideoController | Select-Object Name, DriverVersion
+
+Name                               DriverVersion
+----                               -------------
+NVIDIA GeForce RTX 4070 Laptop GPU 32.0.15.9671
+Intel(R) Iris(R) Xe Graphics       32.0.101.7088
