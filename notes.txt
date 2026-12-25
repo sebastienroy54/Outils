@@ -1,2 +1,5 @@
-Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits" -Recurse -Filter poolmon.exe -ErrorAction SilentlyContinue |
-Select-Object FullName
+FullName
+--------
+C:\Program Files (x86)\Windows Kits\10\Tools\10.0.28000.0\arm64\poolmon.exe
+C:\Program Files (x86)\Windows Kits\10\Tools\10.0.28000.0\x64\poolmon.exe
+C:\Program Files (x86)\Windows Kits\10\Tools\10.0.28000.0\x86\poolmon.exe
