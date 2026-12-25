@@ -1,120 +1,18 @@
-
-$D = Join-Path ([Environment]::GetFolderPath("Desktop")) "Diagnostic_HP"
-New-Item -ItemType Directory -Path $D -Force | Out-Null
-
-# 01 - Configuration generale
-Get-ComputerInfo |
-    Out-File "$D\01_configuration.txt" -Width 300
-
-# 02 - Processus et consommation CPU sur 15 secondes
-$P1 = Get-Process | Select-Object Id, ProcessName, CPU
-Start-Sleep -Seconds 15
-$P2 = Get-Process
-$P2 | ForEach-Object {
-    $P = $_
-    $Old = $P1 | Where-Object Id -eq $P.Id
-    if ($Old -and $null -ne $P.CPU -and $null -ne $Old.CPU) {
-        [PSCustomObject]@{
-            Processus = $P.ProcessName
-            PID = $P.Id
-            CPU_Pct = [math]::Round(
-                100 * ($P.CPU - $Old.CPU) /
-                (15 * [Environment]::ProcessorCount), 2)
-            RAM_Mo = [math]::Round($P.WorkingSet64 / 1MB, 1)
-        }
-    }
-} | Sort-Object CPU_Pct -Descending |
-    Format-Table -AutoSize |
-    Out-File "$D\02_processus.txt" -Width 300
-
-# 03 - Applications au demarrage
-Get-CimInstance Win32_StartupCommand |
-    Select-Object Name, Command, Location, User |
-    Format-List |
-    Out-File "$D\03_demarrage.txt" -Width 300
-
-# 04 - Services Windows
-Get-CimInstance Win32_Service |
-    Select-Object Name, DisplayName, State, StartMode |
-    Sort-Object State, Name |
-    Format-Table -AutoSize |
-    Out-File "$D\04_services.txt" -Width 300
-
-# 05 - Sante du SSD
-Get-PhysicalDisk |
-    Format-List * |
-    Out-File "$D\05_ssd.txt" -Width 300
-
-Get-PhysicalDisk | Get-StorageReliabilityCounter |
-    Format-List * |
-    Out-File "$D\05_ssd.txt" -Append -Width 300
-
-# 06 - Gestion de l'alimentation
-powercfg /getactivescheme |
-    Out-File "$D\06_alimentation.txt"
-powercfg /query |
-    Out-File "$D\06_alimentation.txt" -Append
-powercfg /a |
-    Out-File "$D\06_alimentation.txt" -Append
-powercfg /requests |
-    Out-File "$D\06_alimentation.txt" -Append
-powercfg /waketimers |
-    Out-File "$D\06_alimentation.txt" -Append
-powercfg /lastwake |
-    Out-File "$D\06_alimentation.txt" -Append
-
-# 07 - Etat de la batterie et de la charge
-Get-CimInstance Win32_Battery |
-    Format-List * |
-    Out-File "$D\07_batterie.txt"
-
-Get-CimInstance -Namespace root\wmi -ClassName BatteryStatus `
-    -ErrorAction SilentlyContinue |
-    Format-List * |
-    Out-File "$D\07_batterie.txt" -Append
-
-# 08 - Erreurs systeme des 30 derniers jours
-Get-WinEvent -FilterHashtable @{
-    LogName = 'System'
-    Level = 1,2,3
-    StartTime = (Get-Date).AddDays(-30)
-} -ErrorAction SilentlyContinue |
-    Select-Object -First 500 TimeCreated, Id, ProviderName, Message |
-    Format-List |
-    Out-File "$D\08_erreurs_systeme.txt" -Width 300
-
-# 09 - Evenements lies a l'alimentation
-Get-WinEvent -FilterHashtable @{
-    LogName = 'System'
-    ProviderName = 'Microsoft-Windows-Kernel-Power'
-    StartTime = (Get-Date).AddDays(-30)
-} -ErrorAction SilentlyContinue |
-    Select-Object -First 300 TimeCreated, Id, Message |
-    Format-List |
-    Out-File "$D\09_kernel_power.txt" -Width 300
-
-# 10 - Peripheriques en erreur
-Get-PnpDevice -PresentOnly |
-    Where-Object Status -ne 'OK' |
-    Format-List |
-    Out-File "$D\10_peripheriques.txt"
-
-# 11 - Carte graphique NVIDIA
-if (Get-Command nvidia-smi -ErrorAction SilentlyContinue) {
-    nvidia-smi -q |
-        Out-File "$D\11_nvidia.txt" -Width 300
-}
-
-# 12 - Rapports batterie et veille
-powercfg /batteryreport /output "$D\12_batterie.html"
-powercfg /sleepstudy /duration 7 /output "$D\13_veille.html"
-powercfg /systempowerreport /output "$D\14_systempower.html"
-
-# 15 - Pilotes
-Get-CimInstance Win32_PnPSignedDriver |
-    Select-Object DeviceName, DriverVersion, DriverDate, Manufacturer |
-    Format-Table -AutoSize |
-    Out-File "$D\15_pilotes.txt" -Width 300
-
-Write-Host "COLLECTE TERMINEE" -ForegroundColor Green
-Write-Host "Rapports disponibles dans : $D"
+9: kd> .chain
+Extension DLL search Path:
+    C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2612.1001.0_x64__8wekyb3d8bbwe\amd64\WINXP;C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2612.1001.0_x64__8wekyb3d8bbwe\amd64\winext;C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2612.1001.0_x64__8wekyb3d8bbwe\amd64\winext\arcade;C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2612.1001.0_x64__8wekyb3d8bbwe\amd64\pri;C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2612.1001.0_x64__8wekyb3d8bbwe\amd64;C:\Users\cgrondin\AppData\Local\Dbg\EngineExtensions;C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2612.1001.0_x64__8wekyb3d8bbwe\amd64;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\ProgramData\chocolatey\bin;C:\Program Files\NVIDIA Corporation\NVIDIA NvDLISR;C:\Program Files\dotnet\;C:\Users\cgrondin\AppData\Local\Microsoft\WindowsApps;C:\Users\cgrondin\.dotnet\tools
+Extension DLL chain:
+    wdfkd: image 10.0.29708.1000, API 1.0.0, 
+        [path: C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2612.1001.0_x64__8wekyb3d8bbwe\amd64\winext\wdfkd.dll]
+    MachOBinComposition: image 10.0.29708.1000, API 0.0.0, 
+        [path: C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2612.1001.0_x64__8wekyb3d8bbwe\amd64\winext\MachOBinComposition.dll]
+    ELFBinComposition: image 10.0.29708.1000, API 0.0.0, 
+        [path: C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2612.1001.0_x64__8wekyb3d8bbwe\amd64\winext\ELFBinComposition.dll]
+    dbghelp: image 10.0.29708.1000, API 10.0.6, 
+        [path: C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2612.1001.0_x64__8wekyb3d8bbwe\amd64\dbghelp.dll]
+    exts: image 10.0.29708.1000, API 1.0.0, 
+        [path: C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2612.1001.0_x64__8wekyb3d8bbwe\amd64\WINXP\exts.dll]
+    kext: image 10.0.29708.1000, API 1.0.0, 
+        [path: C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2612.1001.0_x64__8wekyb3d8bbwe\amd64\winext\kext.dll]
+    kdexts: image 10.0.29708.1000, API 1.0.0, 
+        [path: C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2612.1001.0_x64__8wekyb3d8bbwe\amd64\winxp\kdexts.dll]
