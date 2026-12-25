@@ -1,34 +1,11 @@
-9: kd> !irp ffffd08e43770930
-Irp is active with 7 stacks 5 is current (= 0xffffd08e43770b20)
- No Mdl: No System Buffer: Thread 00000000:  Irp stack trace.  
-     cmd  flg cl Device   File     Completion-Context
- [N/A(0), N/A(0)]
-            0  0 00000000 00000000 00000000-00000000    
+9: kd> !devstack ffffd08e2fae8360
+  !DevObj           !DrvObj            !DevExt           ObjectName
+  ffffd08e5aac2060  \Driver\iaLPSS2_I2C_ADLffffd08e4abbaa40  InfoMask field not found for _OBJECT_HEADER at ffffd08e5aac2030
 
-			Args: 00000000 00000000 00000000 00000000
- [N/A(0), N/A(0)]
-            0  0 00000000 00000000 00000000-00000000    
+  ffffd08e2e8ebdf0  \Driver\ACPI       ffffd08e29509930  InfoMask field not found for _OBJECT_HEADER at ffffd08e2e8ebdc0
 
-			Args: 00000000 00000000 00000000 00000000
- [N/A(0), N/A(0)]
-            0  0 00000000 00000000 00000000-00000000    
+> ffffd08e2fae8360  \Driver\pci        ffffd08e2fae84b0  Cannot read info offset from nt!ObpInfoMaskToOffset
 
-			Args: 00000000 00000000 00000000 00000000
- [N/A(0), N/A(0)]
-            0  0 00000000 00000000 00000000-00000000    
-
-			Args: 00000000 00000000 00000000 00000000
->[IRP_MJ_POWER(16), IRP_MN_SET_POWER(2)]
-            0 e1 ffffd08e2e8ebdf0 00000000 00000000-00000000    pending
-	       \Driver\ACPI
-			Args: 00000000 00000001 00000001 00000000
- [IRP_MJ_POWER(16), IRP_MN_SET_POWER(2)]
-            0 e1 ffffd08e5aac2060 00000000 fffff805ec1c2590-ffffd08e7234d5c8 Success Error Cancel pending
-	      Unable to load image iaLPSS2_I2C_ADL.sys, Win32 error 0n2
-*** WARNING: Unable to verify timestamp for iaLPSS2_I2C_ADL.sys
- \Driver\iaLPSS2_I2C_ADL	nt!PopRequestCompletion
-			Args: 00000000 00000001 00000001 00000000
- [N/A(0), N/A(0)]
-            0  0 00000000 00000000 00000000-ffffd08e7234d5c8    
-
-			Args: 00000000 00000000 00000000 00000000
+!DevNode ffffd08e2f1e7ba0 :
+  DeviceInst is "PCI\VEN_8086&DEV_51E8&SUBSYS_8B8F103C&REV_01\3&11583659&0&A8"
+  ServiceName is "iaLPSS2_I2C_ADL"
