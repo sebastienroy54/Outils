@@ -1,12 +1,2 @@
-Name                                      Taille_Mo
-----                                      ---------
-FilePropertyDbFull-134426850202561524.bin    870,28
-FilePropertyDbFull-134420535046150765.bin    868,95
-FilePropertyDbFull-134419669247793842.bin    868,26
-FileContentDbFull-134426850202561524.bin      83,63
-FileContentDbFull-134420535046150765.bin      83,54
-FileContentDbFull-134419669247793842.bin      83,49
-FilePropertyDbInc-134420653007629798.bin       2,44
-FilePropertyDbInc-134419801243896123.bin       1,87
-FilePropertyDbInc-134420820185560127.bin       1,87
-FilePropertyDbInc-134420716861081685.bin       1,84
+Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Services\Sophos Endpoint Defense" -Name DCRPruneThreshold -ErrorAction SilentlyContinue |
+Select-Object DCRPruneThreshold
