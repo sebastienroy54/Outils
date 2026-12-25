@@ -1,2 +1,3 @@
-Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Services\Sophos Endpoint Defense" -Name DCRPruneThreshold -ErrorAction SilentlyContinue |
-Select-Object DCRPruneThreshold
+& "C:\Program Files (x86)\Windows Kits\10\Tools\10.0.28000.0\x64\poolmon.exe" /p /b /n "$env:TEMP\poolmon_avant2.log"
+
+Get-Content "$env:TEMP\poolmon_avant2.log" -TotalCount 10
