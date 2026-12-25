@@ -1,5 +1,6 @@
-$avant = (Get-Process -Id 4).CPU
-Start-Sleep -Seconds 30
-$apres = (Get-Process -Id 4).CPU
-
-[math]::Round(100 * ($apres - $avant) / (30 * [Environment]::ProcessorCount), 2)
+PS C:\Users\cgrondin> $avant = (Get-Process -Id 4).CPU
+PS C:\Users\cgrondin> Start-Sleep -Seconds 30
+PS C:\Users\cgrondin> $apres = (Get-Process -Id 4).CPU
+PS C:\Users\cgrondin>
+PS C:\Users\cgrondin> [math]::Round(100 * ($apres - $avant) / (30 * [Environment]::ProcessorCount), 2)
+0,62
