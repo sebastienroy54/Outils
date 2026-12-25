@@ -1,5 +1,2 @@
-DeviceName         : Intel(R) Serial IO I2C Host Controller - 51E8
-DriverVersion      : 30.100.2328.32
-DriverDate         : 13/07/2023 02:00:00
-InfName            : oem306.inf
-DriverProviderName : Intel Corporation
+Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits" -Recurse -Filter poolmon.exe -ErrorAction SilentlyContinue |
+Select-Object FullName
