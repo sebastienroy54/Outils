@@ -1,15 +1,3 @@
-PS C:\Users\cgrondin> Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Services\Sophos Endpoint Defense" -Name DCRPruneThreshold -ErrorAction SilentlyContinue |
->> Select-Object DCRPruneThreshold
-PS C:\Users\cgrondin> & "C:\Program Files (x86)\Windows Kits\10\Tools\10.0.28000.0\x64\poolmon.exe" /p /b /n "$env:TEMP\poolmon_avant2.log"
-PS C:\Users\cgrondin>
-PS C:\Users\cgrondin> Get-Content "$env:TEMP\poolmon_avant2.log" -TotalCount 10
+& "C:\Program Files (x86)\Windows Kits\10\Tools\10.0.28000.0\x64\poolmon.exe" /p /b /n "$env:TEMP\poolmon_apres.log"
 
- Tag  Type     Allocs            Frees               Diff            Bytes                 Per Alloc
-
- Sg01 Nonp             3464573            3428307             36266     2377286080            65551
- Sg03 Nonp             4178351             154246           4024105      685086480              170
- EtwB Nonp                6969               5292              1677      297885952           177630
- NVRM Nonp            10575102           10557950             17152       54760608             3192
- CG5X Nonp                8192                  0              8192       38928384             4752
- FMsl Nonp             3264718            3197032             67686       31406304              464
- Thre Nonp              346928             338906              8022       28016384             3492
+Get-Content "$env:TEMP\poolmon_apres.log" -TotalCount 15
