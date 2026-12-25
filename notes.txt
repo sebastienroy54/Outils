@@ -1,11 +1,4 @@
-9: kd> !devstack ffffd08e2fae8360
-  !DevObj           !DrvObj            !DevExt           ObjectName
-  ffffd08e5aac2060  \Driver\iaLPSS2_I2C_ADLffffd08e4abbaa40  InfoMask field not found for _OBJECT_HEADER at ffffd08e5aac2030
-
-  ffffd08e2e8ebdf0  \Driver\ACPI       ffffd08e29509930  InfoMask field not found for _OBJECT_HEADER at ffffd08e2e8ebdc0
-
-> ffffd08e2fae8360  \Driver\pci        ffffd08e2fae84b0  Cannot read info offset from nt!ObpInfoMaskToOffset
-
-!DevNode ffffd08e2f1e7ba0 :
-  DeviceInst is "PCI\VEN_8086&DEV_51E8&SUBSYS_8B8F103C&REV_01\3&11583659&0&A8"
-  ServiceName is "iaLPSS2_I2C_ADL"
+Get-CimInstance Win32_PnPSignedDriver |
+Where-Object {$_.DeviceID -like 'PCI\VEN_8086&DEV_51E8*'} |
+Select-Object DeviceName, DriverVersion, DriverDate, InfName, DriverProviderName |
+Format-List
