@@ -1,8 +1,5 @@
-PS C:\Users\cgrondin> Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory |
->> Select-Object AvailableMBytes,
->> @{Name='PoolNonPaged_Mo';Expression={[math]::Round($_.PoolNonpagedBytes / 1MB, 2)}},
->> @{Name='PoolPaged_Mo';Expression={[math]::Round($_.PoolPagedBytes / 1MB, 2)}}
+$avant = (Get-Process -Id 4).CPU
+Start-Sleep -Seconds 30
+$apres = (Get-Process -Id 4).CPU
 
-AvailableMBytes PoolNonPaged_Mo PoolPaged_Mo
---------------- --------------- ------------
-          20391         3027,61       484,93
+[math]::Round(100 * ($apres - $avant) / (30 * [Environment]::ProcessorCount), 2)
