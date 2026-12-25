@@ -1,2 +1,4 @@
-Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits" -Recurse -Filter poolmon.exe -ErrorAction SilentlyContinue |
-Select-Object FullName
+Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory |
+Select-Object AvailableMBytes,
+@{Name='PoolNonPaged_Mo';Expression={[math]::Round($_.PoolNonpagedBytes / 1MB, 2)}},
+@{Name='PoolPaged_Mo';Expression={[math]::Round($_.PoolPagedBytes / 1MB, 2)}}
