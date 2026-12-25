@@ -1,1 +1,2 @@
-https://learn.microsoft.com/fr-fr/windows-hardware/drivers/download-the-wdk?utm_source=chatgpt.com
+Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits" -Recurse -Filter poolmon.exe -ErrorAction SilentlyContinue |
+Select-Object FullName
