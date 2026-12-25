@@ -1,18 +1,4 @@
-PS C:\Users\cgrondin> & "C:\Program Files (x86)\Windows Kits\10\Tools\10.0.28000.0\x64\poolmon.exe" /p /b /n "$env:TEMP\poolmon_apres.log"
-PS C:\Users\cgrondin>
-PS C:\Users\cgrondin> Get-Content "$env:TEMP\poolmon_apres.log" -TotalCount 15
-
- Tag  Type     Allocs            Frees               Diff            Bytes                 Per Alloc
-
- Sg01 Nonp              401356             377802             23554     1544196544            65559
- Sg03 Nonp             4098023              73879           4024144      685092304              170
- EtwB Nonp                1719                321              1398      243675392           174302
- NVRM Nonp              389557             375949             13608       54172080             3980
- CG5X Nonp                8192                  0              8192       38928384             4752
- CG5H Nonp               25645               7146             18499       22504832             1216
- Thre Nonp               21980              15847              6133       21289728             3471
- SgEJ Nonp              326993             294571             32422       17704224              546
- Cont Nonp                1371                133              1238       17420528            14071
- THKB Nonp                   1                  0                 1       15728640         15728640
- FMsl Nonp               31578               3281             28297       13129808              464
- @K1O Nonp                   1                  0                 1       12644352         12644352
+Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory |
+Select-Object AvailableMBytes,
+@{Name='PoolNonPaged_Mo';Expression={[math]::Round($_.PoolNonpagedBytes / 1MB, 2)}},
+@{Name='PoolPaged_Mo';Expression={[math]::Round($_.PoolPagedBytes / 1MB, 2)}}
