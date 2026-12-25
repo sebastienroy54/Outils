@@ -1,5 +1,1 @@
-FullName
---------
-C:\Program Files (x86)\Windows Kits\10\Debuggers\arm64\triage\pooltag.txt
-C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\triage\pooltag.txt
-C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\triage\pooltag.txt
+Select-String -Path "C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\triage\pooltag.txt" -Pattern "Sg01","Sg03" -CaseSensitive
