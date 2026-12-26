@@ -1,1 +1,20 @@
-pnputil /enum-devices /instanceid "PCI\VEN_8086&DEV_51E8&SUBSYS_8B8F103C&REV_01\3&11583659&0&A8" /drivers
+Utilitaire Plug-and-Play Microsoft
+
+ID d'instance :                 PCI\VEN_8086&DEV_51E8&SUBSYS_8B8F103C&REV_01\3&11583659&0&A8
+Description de l'appareil :          Intel(R) Serial IO I2C Host Controller - 51E8
+Nom de la classe :                 System
+GUID de la classe :                 {4d36e97d-e325-11ce-bfc1-08002be10318}
+Nom du fabricant :           Intel Corporation
+Statut :                     Début
+Nom du pilote :                 oem306.inf
+Pilotes correspondants :
+    Nom du pilote:            oem306.inf
+    Nom original:          ialpss2_i2c_adl.inf
+    Nom du fournisseur:          Intel Corporation
+    Nom de la classe:             System
+    GUID de classe:             {4d36e97d-e325-11ce-bfc1-08002be10318}
+    Version du pilote:         07/13/2023 30.100.2328.32
+    Nom du signataire:            Microsoft Windows Hardware Compatibility Publisher
+    ID de l'appareil correspondant:     PCI\VEN_8086&DEV_51E8
+    Classement du pilote:            00FF2001
+    Statut du pilote:          Meilleur classement / Installé
