@@ -1,6 +1,1 @@
-PS C:\Users\cgrondin> $avant = (Get-Process -Id 4).CPU
-PS C:\Users\cgrondin> Start-Sleep -Seconds 30
-PS C:\Users\cgrondin> $apres = (Get-Process -Id 4).CPU
-PS C:\Users\cgrondin>
-PS C:\Users\cgrondin> [math]::Round(100 * ($apres - $avant) / (30 * [Environment]::ProcessorCount), 2)
-0,62
+pnputil /enum-devices /instanceid "PCI\VEN_8086&DEV_51E8&SUBSYS_8B8F103C&REV_01\3&11583659&0&A8" /drivers
